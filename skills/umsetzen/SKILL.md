@@ -77,8 +77,8 @@ liest sie maschinell):
 - `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.
 - `## Zur Abnahme`: was der Trupp nach **Angenommen** (`gemeinsam.md`) selbst entschieden hat und
   Umfang oder Verhalten betrifft, dazu Nebenbefunde nach **Quellen** (`gemeinsam.md`).
-- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde, auch eine entfallene
-  Sichtprüfung mit Grund.
+- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde, auch eine Sichtprüfung, die
+  an einer nicht startbaren App scheiterte, mit Grund.
 
 Nach diesen vier Abschnitten folgen, je auf eigener Zeile und genau in dieser Form,
 `Nur in der CI: <Prüfung>` für eine Prüfung, die nur die CI fuhr (etwa die volle Suite, **Prüfen**
@@ -145,11 +145,13 @@ ohne Kommentar, mit Wegwerf-Datenbank und Testzugang aus den Seed- oder Beispiel
 Server (Beleg aus **Vorschau** Schritt 5) mit Wegwerf-Daten. Nie gegen Live- oder geteilte Daten,
 nie mit echten Zugangsdaten.
 
-**Urteil:** Den Screenshot jedes Kriteriums selbst ansehen und entscheiden, ob er zeigt, was das
+**Urteil:** Geprüft wird ein Commit, damit der Kopf im Kommentar die Änderung enthält: vorher
+committen. Den Screenshot jedes Kriteriums selbst ansehen und entscheiden, ob er zeigt, was das
 Kriterium verlangt. Dann die Runde mit
-`bash ~/.claude/leitstelle/skills/umsetzen/sichtpruefung.sh <Kopf-SHA> grün|rot [<Grund>]`, die
-Kommentare des Tickets (älteste zuerst) auf stdin. Was Ausgabe und Exit bedeuten, steht im Kopf des
-Skripts; beim MAYDAY gehören die Screenshots aller Runden in die Meldung.
+`bash ~/.claude/leitstelle/skills/umsetzen/sichtpruefung.sh <Kopf-SHA> grün|rot [<Grund>]` im
+Worktree, die Kommentare des Tickets als JSON aus dem Tracker auf stdin. Was Eingabe, Ausgabe und
+Exit bedeuten, steht im Kopf des Skripts; beim MAYDAY gehören die Screenshots aller Runden in die
+Meldung.
 
 **Rot:** erst einordnen, dann ändern.
 

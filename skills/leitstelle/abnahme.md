@@ -28,7 +28,9 @@ bei einer Spec: `nachbesprechung <Spec-TICKET>`.
   rote externe Checks, die nicht required sind; sie zählen auf der Seite unter 1.4 (Ausnahmen,
   Signale des Skripts).
 - **Sichtprüfung:** je PR der jüngste Ticket-Kommentar „Sichtprüfung <n>/3 (<sha>): grün“ (`umsetzen`,
-  **Sichtprüfung vor dem PR**). Er zählt nur, wenn <sha> der Kopf des PRs ist (`headRefOid`).
+  **Sichtprüfung vor dem PR**). Er zählt, wenn <sha> der Kopf des PRs (`headRefOid`) oder ein
+  Vorfahr davon ist (`git merge-base --is-ancestor`); dann steht er als „gesehen am <sha>, seither
+  <n> Commits“ da, mit <n> aus `git rev-list --count <sha>..<Kopf>`.
 - **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
   Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 

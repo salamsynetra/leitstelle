@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
 # sichtpruefung.sh: zählt die Runden der Sichtprüfung vor dem PR (umsetzen) und schreibt die
-# Kopfzeile ihres Ticket-Kommentars. Liest nur stdin, schreibt nichts.
-# Aufruf: sichtpruefung.sh [--neu] <Kopf-SHA> grün|rot [<Grund>] <kommentare
-#   stdin:  die Kommentare des Tickets als Text, älteste zuerst.
+# Kopfzeile ihres Ticket-Kommentars. Schreibt nichts außer auf stdout.
+# Aufruf im Worktree: sichtpruefung.sh [--neu] <Kopf-SHA> grün|rot [<Grund>] <kommentare.json
+#   stdin:  die Kommentare des Tickets als JSON, alle Seiten hintereinander: die Antwort von Linear
+#           list_comments ({"comments": [...]}) oder von gh issue view --json comments, oder ein
+#           Array. Jeder Kommentar hat body und createdAt; die Reihenfolge ist egal.
 #   --neu:  beginnt wieder bei Runde 1, auch nach drei roten Runden (nur nach Antwort des Menschen
 #           auf das MAYDAY).
+# Eine Runde gilt für einen Commit: <Kopf-SHA> muss HEAD des aktuellen Ordners sein, und der
+# Arbeitsbaum muss sauber sein (git status --porcelain leer).
 # Ausgabe: die Kopfzeile „Sichtprüfung <n>/3 (<Kopf-SHA>): grün“ bzw. „…: rot, <Grund>“.
 # Exit: 0 grün; 1 rot, nächste Runde frei; 3 rot in Runde 3, also MAYDAY; 4 keine Runde frei (drei
-#       rote Runden stehen schon da), keine Ausgabe; 2 falscher Aufruf.
-# Runden: Eine Serie beginnt mit der jüngsten Kopfzeile „Sichtprüfung 1/3 …“. Nach „grün“ oder ohne
-# Kopfzeile beginnt die nächste Runde bei 1, nach „rot“ in Runde n bei n+1. Derselbe Kopf darf
-# mehrere Runden haben (etwa nach einer Reparatur der Umgebung).
+#       rote Runden stehen schon da), keine Ausgabe; 2 falscher Aufruf, Eingabe oder Arbeitsbaum.
+# Runden: Zählt die jüngste Kopfzeile, auch fett oder als Überschrift. Eine Serie beginnt mit
+# „Sichtprüfung 1/3 …“. Nach „grün“ oder ohne Kopfzeile beginnt die nächste Runde bei 1, nach „rot“
+# in Runde n bei n+1. Derselbe Kopf darf mehrere Runden haben (etwa nach einer Reparatur der
+# Umgebung).
 # Test: bash test-sichtpruefung.sh
 set -u
 
@@ -20,7 +25,7 @@ if [[ ${1:-} == --neu ]]; then
   shift
 fi
 aufruf() {
-  echo "Aufruf: $0 [--neu] <Kopf-SHA> grün|rot [<Grund>] <kommentare" >&2
+  echo "Aufruf: $0 [--neu] <Kopf-SHA> grün|rot [<Grund>] <kommentare.json" >&2
   exit 2
 }
 [[ $# -ge 2 ]] || aufruf
@@ -33,12 +38,22 @@ case $ergebnis in
   rot) [[ -n $grund ]] || { echo "rot braucht einen Grund" >&2; exit 2; } ;;
   *) aufruf ;;
 esac
+command -v jq >/dev/null || { echo "jq fehlt" >&2; exit 2; }
+
+kopf=$(git rev-parse HEAD 2>/dev/null) || { echo "kein Git-Ordner" >&2; exit 2; }
+[[ $kopf == "$sha"* ]] || { echo "Kopf-SHA $sha ist nicht HEAD ($kopf): erst committen" >&2; exit 2; }
+[[ -z $(git status --porcelain) ]] || { echo "Arbeitsbaum nicht sauber: erst committen" >&2; exit 2; }
+
+texte=$(jq -rs '
+  [ .[] | if type == "array" then .[] elif type == "object" and has("comments") then .comments[] else error("unbekannte Form") end ]
+  | sort_by(.createdAt) | .[].body // empty') || { echo "Kommentare sind kein JSON in bekannter Form" >&2; exit 2; }
 
 # Jüngste Kopfzeile: Runde und Ergebnis („<n> grün“ bzw. „<n> rot“), leer ohne Kopfzeile.
 # shellcheck disable=SC2016
-letzte=$(LC_ALL=C awk '
-  /^[ \t]*Sichtprüfung [1-3]\/3 \([0-9a-f]+\): (grün|rot)/ {
-    z = $0; sub(/^[ \t]*Sichtprüfung /, "", z)
+letzte=$(printf '%s\n' "$texte" | LC_ALL=C awk '
+  { z = $0; sub(/^[ \t>#*_]*/, "", z) }
+  z ~ /^Sichtprüfung [1-3]\/3 \([0-9a-f]+\)[*_]*: (grün|rot)/ {
+    sub(/^Sichtprüfung /, "", z)
     n = substr(z, 1, 1); sub(/^[^:]*: /, "", z)
     l = n " " (z ~ /^grün/ ? "grün" : "rot")
   }
