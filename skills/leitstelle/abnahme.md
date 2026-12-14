@@ -27,6 +27,8 @@ bei einer Spec: `nachbesprechung <Spec-TICKET>`.
   „Abweichungen“, „Zur Abnahme“, „Nicht geprüft“ und eine Schattenstufe. Unter „Hinweise“ stehen
   rote externe Checks, die nicht required sind; sie zählen auf der Seite unter 1.4 (Ausnahmen,
   Signale des Skripts).
+- **Sichtprüfung:** je PR der jüngste Ticket-Kommentar „Sichtprüfung <n>/3 (<sha>): grün“ (`umsetzen`,
+  **Sichtprüfung vor dem PR**). Er zählt nur, wenn <sha> der Kopf des PRs ist (`headRefOid`).
 - **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
   Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 
@@ -71,6 +73,7 @@ ihren PRs darin):
    anderen mit „ändert Daten bzw. braucht Anmeldung, nicht angesehen“ (ein Tab, in dem der Mensch
    schon angemeldet ist, braucht keine). Steht am Ticket „Nachweis erbracht …“, gilt, was er
    prüfte, mit seinem Beleg als gesehen; nur das Übrige selbst öffnen.
+   Was eine Sichtprüfung (Material) zeigt, steht mit ihrem Screenshot und Link als gesehen da.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht
@@ -131,8 +134,10 @@ Browser): Titel `Übergabe <TICKET>`, Frage „Übergeben? Ziel: <Zielbild in ei
 zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede zur Abnahme:
 
 - **So probierst du es aus** nimmt die Kriterien des Einsatzauftrags, die sich vor dem Merge
-  ausprobieren lassen; der Deploy-Stand entfällt (vor dem Merge gibt es keinen Merge-Commit). Der
-  Zugang, in dieser Folge:
+  ausprobieren lassen; der Deploy-Stand entfällt (vor dem Merge gibt es keinen Merge-Commit).
+  Kriterien, die eine Sichtprüfung (Material) zeigt, stehen mit Screenshot und Video-Link da und
+  brauchen keinen Zugang; eine Vorschau für sie nur, wenn der Mensch sie verlangt. Für die übrigen
+  der Zugang, in dieser Folge:
   1. Das Preview-Deployment des PRs, falls das Repo eines hat, ohne Weiterleitung: `environment_url`
      des jüngsten Status aus `gh api "repos/{owner}/{repo}/deployments?sha=<Kopf>" --jq
      '.[0].statuses_url'`, sonst ein Link aus `gh pr checks <n> --json name,link`, dessen Name

@@ -21,7 +21,7 @@ words.
 | --- | --- |
 | `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`), its read-only signal script (`abnahme.sh`, needs `gh` and `jq`; `--offen` checks an open PR), `paket.sh` (which package a path belongs to and which packages a PR shares with its target branch, from the repo's workspace globs; used by `abnahme.sh` and merge condition 2), `abschnitt.awk` (reads a PR section), their tests (`bash test-abschnitt.sh`, `bash test-paket.sh`, `bash test-jev.sh`) and `jev.sh`, the optional second opinion (below). |
 | `skills/erkundung/` | Planning: triage, fundamental questions one at a time, one job brief (Einsatzauftrag: goal, acceptance criteria, numbered questions), spec and tickets in one session. |
-| `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. |
+| `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. Where the change has a UI, the session clicks through it in the running app with Playwright and puts screenshots and a video on the ticket (Sichtprüfung); `sichtpruefung.sh` counts its rounds (at most three), tested by `bash test-sichtpruefung.sh`. |
 | `skills/nachbesprechung/` | Retro over all sessions of a finished spec. |
 | `skills/leitstelle-einrichten/` | Setup helper (`/leitstelle-einrichten`): asks for your tracker, repos, starting values, hand-over repos, environment (local or SSH server, browser) and Jev, writes `lokal.md` and checks the setup. |
 | `arbeitsweise.md` | The rules for the agent (German): the flow, branches, review, finishing work, and what replaces superpowers. |

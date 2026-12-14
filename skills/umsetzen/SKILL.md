@@ -49,12 +49,14 @@ Fertig, wenn jedes Abnahmekriterium des Tickets durch einen Test oder eine Prüf
 ## 4. Prüfen
 
 Die Prüfbefehle des Repos für den **Ausschnitt** des Tickets nach **Prüfen** aus `gemeinsam.md`
-ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR.
+ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR. Ändert der
+Ausschnitt eine Oberfläche, folgt danach die **Sichtprüfung vor dem PR**.
 
 ## 5. Review
 
 Das Skill-Werkzeug mit `mattpocock-skills:code-review` (voller Name) aufrufen. Fester Punkt: der
-Default-Branch. Spec-Quelle: Ticket → Parent. Die Review-Agenten laufen im Hintergrund: Den Zug mit
+Default-Branch. Spec-Quelle: Ticket → Parent, dazu die Pfade der Screenshots aus der
+Sichtprüfung, damit die Spec-Achse jedes Kriterium auch im Bild prüft. Die Review-Agenten laufen im Hintergrund: Den Zug mit
 **Meldung** `LAGEMELDUNG` („Review läuft“) beenden; ihre Ergebnisse wecken die Session. Befunde
 beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR** geht nach
 **Senden** (`gemeinsam.md`) an die Leitstelle.
@@ -66,7 +68,8 @@ Rechten: sofort **Meldung** `MAYDAY`, ohne Fork. Den Text mit
 `mattpocock-skills:pr` formen. Hat das Repo eine PR-Vorlage (`.github/pull_request_template*.md`
 oder `.github/PULL_REQUEST_TEMPLATE/`), ist sie das Gerüst: ihre Pflichtabschnitte ausfüllen, die
 Ausgaben der Prüfungen in ihren Prüf-Abschnitt, falls sie einen hat; danach die vier Abschnitte
-unten. Der Text enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews und diese Abschnitte
+unten. Der Text enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews, einen Link auf den
+grünen Kommentar der Sichtprüfung (falls es eine gab) und diese Abschnitte
 mit genau diesen Überschriften; ein Abschnitt ohne Einträge enthält das Wort `keine` (die Abnahme
 liest sie maschinell):
 
@@ -74,7 +77,8 @@ liest sie maschinell):
 - `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.
 - `## Zur Abnahme`: was der Trupp nach **Angenommen** (`gemeinsam.md`) selbst entschieden hat und
   Umfang oder Verhalten betrifft, dazu Nebenbefunde nach **Quellen** (`gemeinsam.md`).
-- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde.
+- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde, auch eine entfallene
+  Sichtprüfung mit Grund.
 
 Nach diesen vier Abschnitten folgen, je auf eigener Zeile und genau in dieser Form,
 `Nur in der CI: <Prüfung>` für eine Prüfung, die nur die CI fuhr (etwa die volle Suite, **Prüfen**
@@ -97,7 +101,7 @@ leeres `workflow` in `gh pr checks <n> --json name,workflow,bucket,link`) und ni
 nach den vier Abschnitten.
 
 Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
-wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach
+wurde, Ergebnis der Prüfungen, der Sichtprüfung und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach
 **Senden** (`gemeinsam.md`).
 
 ## Zwei Anläufe
@@ -107,6 +111,9 @@ Prüfen → Review nach einem Fehlschlag ist ein Anlauf. Nach dem zweiten erfolg
 **Meldung** `MAYDAY`: zuerst, was vom Menschen gebraucht wird, darunter, was versucht wurde, und die
 letzte Ausgabe. Der Branch bleibt gepusht, das Ticket auf `In Progress`.
 
+Eine rote Sichtprüfung ist kein Anlauf; ihre Runden zählt das Skript der **Sichtprüfung vor dem
+PR**.
+
 Scheitert ein CI-Job, bevor er den Diff prüft (Runner, Netz, Start eines Servers), ist ein
 `gh run rerun <id> --failed` kein Anlauf. Scheitert er erneut, zählt er als Anlauf. Jeden solchen
 Rerun im PR als Zeile `Nur in der CI: Rerun <Lauf-ID>, <Fehlerzeile>` nennen (Schritt 6).
@@ -114,6 +121,48 @@ Rerun im PR als Zeile `Nur in der CI: Rerun <Lauf-ID>, <Fehlerzeile>` nennen (Sc
 Kein Anlauf sind auch: eine Korrektur am PR-Text für einen Check, der nur den Text liest
 (`gh pr edit <n> --body-file <Datei>`), und ein roter externer Check, der nicht required ist
 (**CI grün** in Schritt 6).
+
+## Sichtprüfung vor dem PR
+
+Der Trupp sieht seine Änderung selbst in der laufenden App, bevor Review und Mensch sie sehen. Der
+Mensch schaut danach Bilder und Video an, statt selbst eine Vorschau durchzuklicken; was dort fehlt,
+fällt ihm ohne Bild nicht auf. Ohne Oberfläche im Ausschnitt entfällt der Schritt ohne Eintrag.
+
+**Fertig**, wenn am Ticket ein Kommentar steht, dessen erste Zeile das Skript geschrieben hat
+(unten), darunter je Abnahmekriterium, das man in der App sehen kann, ein Screenshot vom Ergebnis
+und das Video des ganzen Durchgangs, in dem jedes Kriterium mit einer Kapitelmarke beginnt (etwa
+ein eingeblendeter Titel). Bei Linear lädt `prepare_file_upload` die Dateien für den Kommentar hoch.
+Lässt sich die App nicht starten (fehlende Geheimnisse, Migration, kein Playwright im Repo):
+keine Runde, sondern ein Eintrag unter „Nicht geprüft“ mit Grund.
+
+**Werkzeug:** Playwright aus den Abhängigkeiten des Repos, headless, mit Videoaufnahme; das
+Klick-Skript ist Wegwerf-Code außerhalb des Repos. Fehlt nur der Browser, darf der Trupp ihn mit
+`playwright install chromium` aus dem Repo holen (Cache des Benutzers, so mit dem Menschen
+vereinbart); sonst nichts installieren. Die App startet wie unter **Vorschau** Schritte 3 bis 5,
+ohne Kommentar, mit Wegwerf-Datenbank und Testzugang aus den Seed- oder Beispieldateien des Repos.
+
+**Grenze:** Dieser Browser klickt, meldet sich an und legt Daten an, aber nur am eigenen lokalen
+Server (Beleg aus **Vorschau** Schritt 5) mit Wegwerf-Daten. Nie gegen Live- oder geteilte Daten,
+nie mit echten Zugangsdaten.
+
+**Urteil:** Den Screenshot jedes Kriteriums selbst ansehen und entscheiden, ob er zeigt, was das
+Kriterium verlangt. Dann die Runde mit
+`bash ~/.claude/leitstelle/skills/umsetzen/sichtpruefung.sh <Kopf-SHA> grün|rot [<Grund>]`, die
+Kommentare des Tickets (älteste zuerst) auf stdin. Was Ausgabe und Exit bedeuten, steht im Kopf des
+Skripts; beim MAYDAY gehören die Screenshots aller Runden in die Meldung.
+
+**Rot:** erst einordnen, dann ändern.
+
+- Fehler der eigenen Änderung: zuerst ein Test, der ihn rot zeigt (`/tdd`), dann die Korrektur, dann
+  Schritt 4 und eine neue Runde. Der Test belegt die Korrektur und hält den Fehler fern.
+- Fehler der Umgebung (Anmeldung, Testdaten, Server): die Umgebung reparieren, nicht den Code.
+- Das Bild lässt sich so oder so lesen, weil das Kriterium unklar ist: keine Runde, sondern
+  **Meldung** `SPRECHWUNSCH` mit der Frage.
+
+Kriterium, Test und Klickweg meinen weiter dasselbe wie vorher; grün heißt, die App tut es, nicht,
+dass der Klickweg durchläuft. Eine Sichtprüfung gilt für ihren Kopf: Ändert eine spätere Korrektur
+(Review, Nacharbeit, Nachziehen) die Oberfläche, kommt eine neue am neuen Kopf; die alten bleiben
+stehen.
 
 ## Nachziehen
 
