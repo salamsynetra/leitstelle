@@ -47,14 +47,22 @@ PR-Vorlage und `docs/agents/`. Sie gelten unverändert. Diese Skills ersetzen do
 Jede Entscheidung ist entweder eine **Menschenfrage** oder **umkehrbar-technisch**.
 
 - **Menschenfrage:** Umfang und Produktverhalten; Kundenzusagen und Lastenheft; Schema und Daten;
-  Kosten; alles, was ein späterer PR nicht ohne Folgen zurückdrehen kann. Sie geht an den Menschen,
-  mit Empfehlung, in der Form aus **Nachrichten an den Menschen**.
+  Kosten; Fehlerverhalten, das Daten oder Nutzer trifft (was bei fehlendem Wert, Fehler oder
+  Zeitüberschreitung geschieht, etwa überspringen, abbrechen oder still weitermachen); alles, was
+  ein späterer PR nicht ohne Folgen zurückdrehen kann. Sie geht an den Menschen, mit Empfehlung, in
+  der Form aus **Nachrichten an den Menschen**.
+- **Fremder Bereich:** Nennen Spec, PRD, Ticket oder Repo-Regeln für einen berührten Bereich einen
+  anderen Zuständigen als den Menschen, ist eine Entscheidung dort eine Menschenfrage, sobald sie
+  etwas festlegt, worauf der Zuständige aufbaut (Schnittstelle, Schema, Verhalten); Details im
+  Innern einer Änderung bleiben umkehrbar-technisch. Unter ihr steht die Zeile „Entscheidet: <Rolle>“; der Mensch gibt sie weiter. Gilt
+  dort eine jüngere Absprache (etwa ein Kommentar, wer einen Blocker baut), zählt sie.
 - **Umkehrbar-technisch:** alles andere. Die Empfehlung gilt als angenommen und kommt als eine Zeile
   (Entscheidung, Grund) in die Liste **Angenommen**.
 - Im Zweifel ist es eine Menschenfrage.
 - **Im Trupp** ist eine Entscheidung nur dann eine Menschenfrage, wenn sie Zielbild,
   Abnahmekriterien, Definition of Done oder Nicht-Umfang ändert, einen Vorbehalt des Menschen, das
-  Lastenheft, Schema, Daten oder Kosten berührt, oder wenn eine Regel des Repos oder des Rechners
+  Lastenheft, Schema, Daten oder Kosten berührt, im fremden Bereich (oben) etwas festlegt,
+  Fehlerverhalten festlegt, das Daten oder Nutzer trifft, oder wenn eine Regel des Repos oder des Rechners
   dafür eine Rückfrage verlangt (im Zweifel: ja). Sonst baut der Trupp so, dass ein Revert seines
   PRs die Entscheidung zurückdreht, und führt sie im PR unter „Zur Abnahme“ auf, wenn sie Umfang
   oder Verhalten betrifft.
