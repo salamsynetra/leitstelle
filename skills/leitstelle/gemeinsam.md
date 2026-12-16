@@ -229,7 +229,8 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
   Browser der App. Fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
   dient nur zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
   schon angemeldet ist. Nichts absenden, speichern, löschen und sich nicht anmelden; ein Schritt, der
-  das verlangt, bleibt dem Menschen.
+  das verlangt, bleibt dem Menschen. Ausgenommen ist der eigene Browser der Sichtprüfung am
+  eigenen lokalen Server (`umsetzen`, **Sichtprüfung vor dem PR**).
 - **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
   `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh` (Aufruf im Kopf des Skripts). Das Skript sendet nichts ohne Sperrliste
   und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist
