@@ -98,7 +98,9 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   eine Frage ist, dann die, an denen andere hängen; nur Fragen der Triage nicht. Die Kommentare des
   Einsatz-Tickets vor jeder Menschenfrage und vor jeder Fassung des Einsatzauftrags darauf lesen.
   Unter einer Leitstelle schreibt sie den Kommentar; sagt der Mensch hier `einzeln`, schreibst du
-  „Einzeln gewünscht (<Zeitpunkt>)“ selbst.
+  „Einzeln gewünscht (<Zeitpunkt>)“ selbst. Nennt `lokal.md` (Abschnitt „Leitstelle“) „Einzeln ab:
+  <n>“ und hätte die nächste Fassung des Einsatzauftrags mindestens <n> nummerierte Menschenfragen,
+  schreibst du vorher „Einzeln gewünscht (<Zeitpunkt>): ab <n> Fragen“ und stellst sie einzeln.
 - **Frage:** Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ am Einsatz-Ticket, <k> ab 1 durch den
   Einsatz. Trägt das Ticket schon Einzelfragen (frischer Kontext): Beantwortete gelten, eine
   wartende wird nur noch einmal gemeldet, und <k> zählt weiter. Darunter die Frage in der Form einer Menschenfrage des Einsatzauftrags (Schritt 5,

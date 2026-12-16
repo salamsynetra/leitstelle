@@ -63,6 +63,8 @@ der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze
 - Untertickets: erkunden (jedes Unterticket einer großen Erkundung bekommt vor seinem Trupp eine
   eigene Erkundung, mit Prüfung am heutigen Code und eigenem Einsatzauftrag. Fehlt die Zeile: Die
   Untertickets sind mit der Spec bereit für Trupps)
+- Einzeln ab: 4 (hätte ein Einsatzauftrag so viele offene Menschenfragen, kommen sie stattdessen
+  einzeln, als hätte der Mensch `einzeln` geschrieben. Fehlt die Zeile: einzeln nur auf Wunsch)
 
 ## Umgebung (optional)
 
