@@ -43,8 +43,8 @@ Leitstelle `weiter` schreiben.“ **Ohne Leitstelle** fragst du ihn hier.
   `needs-triage`, Assignee und Projekt nach den Tracker-Regeln. Es ist das **Einsatz-Ticket** und
   trägt später den Einsatzauftrag. Weiter mit Schritt 3.
 
-Ein **Nacharbeits-Ticket** (`gemeinsam.md`, Begriffe) nimmt in dieser Session die Rolle des
-Einsatz-Tickets ein: Einsatzauftrag und Antwort stehen an ihm. Es wird nie eine Spec; passt es nicht
+Ein **Nacharbeits-Ticket** oder ein **Unterticket zum Erkunden** (`gemeinsam.md`, Begriffe) nimmt
+in dieser Session die Rolle des Einsatz-Tickets ein: Einsatzauftrag und Antwort stehen an ihm. Es wird nie eine Spec; passt es nicht
 in einen kleinen Einsatz, ist das eine Menschenfrage.
 
 Fertig, wenn es ein Einsatz-Ticket gibt und feststeht, ob Triage nötig ist.
@@ -144,6 +144,10 @@ nummerierte Menschenfrage ist.
 
 - **Klein:** eine Session, ein PR, und weder Schema noch Daten, Lastenheft, Kunde oder Kosten.
 - **Groß:** alles andere.
+
+Ein Unterticket zum Erkunden wird nicht weiter geteilt: Es läuft wie klein, wartet nach dem
+Einsatzauftrag aber auf die Antwort wie groß, wenn es Schema, Daten, Lastenheft, Kunde oder Kosten
+berührt.
 
 ## 5. Einsatzauftrag
 
@@ -273,13 +277,17 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
    Ticket in dieser Folge: ursprünglichen Wortlaut in einen Kommentar retten, Beschreibung nach der
    Ticket-Vorlage, Blocker, `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels
    einzeln), zuletzt Parent auf die Spec. Erst mit dem Parent kann die Leitstelle es starten.
+   Sagt `lokal.md` (Abschnitt „Leitstelle“) „Untertickets: erkunden“, trägt jedes Unterticket
+   stattdessen `needs-triage` und nicht `ready-for-agent`: Vor seinem Trupp kommt seine eigene
+   Erkundung (`gemeinsam.md`, **Unterticket zum Erkunden**). Die Aufteilung muss dann nicht jede
+   Einzelheit entscheiden; was nur ein Ticket betrifft, fragt dessen Erkundung.
 4. Erst wenn die Untertickets stehen, an der Spec `needs-triage` entfernen und `ready-for-agent`
    hinzufügen (Labels einzeln). Vorher sähe die Leitstelle sie als freies Ticket ohne Untertickets.
 5. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
    gegen den Default-Branch, in der Spec verlinkt.
 
-Fertig, wenn die Spec `ready-for-agent` trägt und jedes Ticket Parent, Assignee, `ready-for-agent`,
-seine Blocker, die Zeile „Berührt:“ und Abnahmekriterien als Prüfungen mit sichtbarer Ausgabe hat.
+Fertig, wenn die Spec `ready-for-agent` trägt und jedes Ticket Parent, Assignee, `ready-for-agent`
+(bzw. `needs-triage` bei „Untertickets: erkunden“), seine Blocker, die Zeile „Berührt:“ und Abnahmekriterien als Prüfungen mit sichtbarer Ausgabe hat.
 Dann **Meldung** `FEUER AUS` mit Spec-Kennung, der Liste der Tickets und, falls vorhanden, dem
 Docs-PR.
 

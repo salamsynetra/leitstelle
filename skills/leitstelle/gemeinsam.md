@@ -13,6 +13,9 @@
 - **Nacharbeits-Ticket:** entsteht aus einer Abnahme; seine Beschreibung beginnt mit „Nacharbeit zu
   <TICKET>“. Es trägt seinen eigenen Einsatzauftrag, hat aber keine eigene Abnahme: Es zählt zur
   Abnahme des genannten Einsatz-Tickets. Tickets einer Nachbesprechung haben keine Abnahme.
+- **Unterticket zum Erkunden:** ein Unterticket einer Spec mit `needs-triage`, wo `lokal.md`
+  (Abschnitt „Leitstelle“) „Untertickets: erkunden“ sagt. Wie ein Nacharbeits-Ticket trägt es
+  seinen eigenen Einsatzauftrag und hat keine eigene Abnahme: Es zählt zur Abnahme der Spec.
 - **Einsatzauftrag:** die eine Vorlage der Erkundung an den Menschen: Zielbild, Abnahmekriterien,
   Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
   Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
