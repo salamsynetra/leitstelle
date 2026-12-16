@@ -23,7 +23,8 @@ pruefe() { # $1 Name, $2 erwartet, $3 tatsächlich
 ohne_leer() { grep -v '^[[:space:]]*$' || true; }
 
 # 1. „keine“ und danach die Fußzeile im letzten Abschnitt: nur „keine“, also keine Einträge.
-text=$(cat <<'EOF'
+# Texte per read statt $(cat <<EOF): Bash 3.2 zählt Backticks eines Heredocs in $(…) mit.
+IFS= read -r -d '' text <<'EOF' || true
 ## Zur Abnahme
 - ein Punkt
 
@@ -32,30 +33,30 @@ keine
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 EOF
-)
+text=${text%$'\n'}
 pruefe "keine + Fußzeile" "keine" "$(abschnitt "Nicht geprüft" <<<"$text" | ohne_leer)"
 
 # 2. Fußzeile ohne Emoji und ohne Link, danach Co-Authored-By.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Nicht geprüft
 keine
 Generated with Claude Code
 Co-Authored-By: Jemand <jemand@example.com>
 EOF
-)
+text=${text%$'\n'}
 pruefe "Fußzeile ohne Emoji" "keine" "$(abschnitt "Nicht geprüft" <<<"$text" | ohne_leer)"
 
 # 3. Co-Authored-By allein beendet den Abschnitt.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Abweichungen
 keine
 Co-Authored-By: Jemand <jemand@example.com>
 EOF
-)
+text=${text%$'\n'}
 pruefe "Co-Authored-By" "keine" "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
 
 # 4. Eine Trennlinie „---“ im Abschnitt beendet ihn nicht: spätere Einträge bleiben.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Zur Abnahme
 - erster Punkt
 ---
@@ -64,11 +65,11 @@ text=$(cat <<'EOF'
 ## Nicht geprüft
 keine
 EOF
-)
+text=${text%$'\n'}
 pruefe "--- im Abschnitt" $'- erster Punkt\n---\n- späterer Punkt' "$(abschnitt "Zur Abnahme" <<<"$text" | ohne_leer)"
 
 # 5. Code-Block mit „##“ und Fußzeile darin bleibt im Abschnitt.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Abweichungen
 - vorher
 ```
@@ -80,7 +81,7 @@ Generated with Claude Code
 ## Zur Abnahme
 keine
 EOF
-)
+text=${text%$'\n'}
 pruefe "Code-Block mit ##" $'- vorher\n```\n## keine Überschrift\nGenerated with Claude Code\n```\n- nachher' \
   "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
 
@@ -88,27 +89,27 @@ pruefe "Code-Block mit ##" $'- vorher\n```\n## keine Überschrift\nGenerated wit
 pruefe "Abschnitt fehlt" "__FEHLT__" "$(abschnitt "Nicht geprüft" <<<"## Angenommen"$'\n'"keine")"
 
 # 7. Unterüberschrift (Ebene 3) gehört zum Abschnitt der Ebene 2.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Zur Abnahme
 ### Teil
 - Punkt
 ## Nicht geprüft
 keine
 EOF
-)
+text=${text%$'\n'}
 pruefe "Ebene 3 bleibt drin" $'### Teil\n- Punkt' "$(abschnitt "Zur Abnahme" <<<"$text" | ohne_leer)"
 
 # 8. Co-Authored-By in anderer Schreibweise beendet den Abschnitt auch.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Abweichungen
 keine
 Co-authored-by: Jemand <jemand@example.com>
 EOF
-)
+text=${text%$'\n'}
 pruefe "Co-authored-by klein" "keine" "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
 
 # 9. ~~~-Block mit ``` und ## darin: ``` schließt ihn nicht.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Abweichungen
 ~~~
 ```
@@ -118,11 +119,11 @@ text=$(cat <<'EOF'
 ## Zur Abnahme
 keine
 EOF
-)
+text=${text%$'\n'}
 pruefe "~~~-Block mit \`\`\`" $'~~~\n```\n## keine Überschrift\n~~~\n- nachher' "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
 
 # 10. ````-Block: ein kürzerer Zaun und ein Zaun mit Text danach schließen ihn nicht.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Abweichungen
 ````
 ```js
@@ -133,12 +134,12 @@ text=$(cat <<'EOF'
 ## Zur Abnahme
 keine
 EOF
-)
+text=${text%$'\n'}
 pruefe "\`\`\`\`-Block mit \`\`\`" $'````\n```js\n## keine Überschrift\n```\n````\n- nachher' \
   "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
 
 # 11. Ein Zaun mit Text danach schließt einen offenen ```-Block nicht.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Abweichungen
 ```
 ```js
@@ -148,18 +149,18 @@ text=$(cat <<'EOF'
 ## Zur Abnahme
 keine
 EOF
-)
+text=${text%$'\n'}
 pruefe "\`\`\`js im offenen Block" $'```\n```js\n## keine Überschrift\n```\n- nachher' \
   "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
 
 # 12. Eine Überschrift der Ebene 1 beendet einen Abschnitt der Ebene 2; als Abschnitt zählt sie nie.
-text=$(cat <<'EOF'
+IFS= read -r -d '' text <<'EOF' || true
 ## Nicht geprüft
 keine
 # Anhang
 - kein Eintrag
 EOF
-)
+text=${text%$'\n'}
 pruefe "Ebene 1 beendet" "keine" "$(abschnitt "Nicht geprüft" <<<"$text" | ohne_leer)"
 pruefe "Ebene 1 kein Abschnitt" "__FEHLT__" "$(abschnitt "Anhang" <<<"$text")"
 
