@@ -96,7 +96,11 @@ leeres `workflow` in `gh pr checks <n> --json name,workflow,bucket,link`) und ni
 (fehlt in `gh pr checks <n> --required`), zählt nicht: Er kommt als Zeile `Externer Check rot:`
 nach den vier Abschnitten.
 
-Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
+**Kopf gepusht** heißt: `gh pr view <n> --json headRefOid --jq .headRefOid` zeigt dasselbe wie
+`git rev-parse HEAD`. Ohne CI am PR ist das der einzige Beleg, dass der PR den geprüften Stand
+trägt. Weicht er ab: pushen und erneut vergleichen, erst dann melden.
+
+Fertig, wenn der Kopf gepusht und die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
 wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach
 **Senden** (`gemeinsam.md`).
 
@@ -127,7 +131,8 @@ kollidiert oder dasselbe Paket berührt.
 4. Gibt es schon einen PR: dort kommentieren „Nachgezogen <Zeitpunkt>“ mit einer
    Zusammenfassung, was sich am eigenen Diff geändert hat. Ohne PR entfällt der Kommentar.
 
-Fertig, wenn der PR wieder grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „nachgezogen“.
+Fertig, wenn der Kopf gepusht (Schritt 6) und der PR wieder grün ist. **Meldung** `FEUER AUS` mit
+dem Hinweis „nachgezogen“.
 
 ## Nacharbeit vor dem Merge
 
@@ -148,7 +153,8 @@ entsteht kein neues Ticket.
    Kommentar am PR „Nacharbeit <Zeitpunkt>: <was sich geändert hat>“. Läuft eine Vorschau
    (**Vorschau**), sie beenden wie bei `vorschau aus`. CI abwarten wie in Schritt 6.
 
-Fertig, wenn die CI grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „Nacharbeit im PR“.
+Fertig, wenn der Kopf gepusht (Schritt 6) und die CI grün ist. **Meldung** `FEUER AUS` mit dem
+Hinweis „Nacharbeit im PR“.
 
 ## Vorschau
 
