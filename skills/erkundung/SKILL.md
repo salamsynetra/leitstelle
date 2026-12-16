@@ -69,6 +69,13 @@ Fertig, wenn beide Prüfungen ein Ergebnis haben und der Zustand feststeht.
 
 ## 3. Entscheidungen sammeln
 
+**Stand prüfen,** auch bei einem Ticket, das schon triagiert ist oder aus einer anderen Erkundung
+stammt: Ein Subagent prüft jede Aussage von Ticket, Spec und Kommentaren über den heutigen Code
+(„gibt es schon“, „fehlt noch“, „baut auf … auf“, Namen von Dateien, Tabellen, Endpunkten) gegen
+den Default-Branch (`git fetch`, dann `origin/<Default-Branch>`) und nennt je Aussage stimmt oder
+stimmt nicht, mit Datei und Zeile. Was nicht stimmt, ändert den Baum und steht im Einsatzauftrag
+unter Rahmen (Schritt 5) als „Stand:“ mit dem Beleg.
+
 Das Skill-Werkzeug zweimal aufrufen: `mattpocock-skills:grilling` und
 `mattpocock-skills:domain-modeling`. Aus `grilling` gilt der Entscheidungsbaum, nicht das Fragen in
 Runden:
