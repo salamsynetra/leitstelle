@@ -326,6 +326,14 @@ Abschnitt **Einrücken**.
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.
 
+**Reste:** Einmal je Abgleich und Repo `bash ~/.claude/leitstelle/skills/leitstelle/reste.sh
+<owner/repo> <Konto>` (Konto wie in Schritt 2). Jede Zeile „rest #<n> <branch> …“ zu einem PR, der
+nicht zu diesem Einsatz gehört, ist ein Merge, den keine Leitstelle abgeschlossen hat. Im Tracker
+dazu das Ticket aus Branch oder Titel und, falls es einen hat, sein Parent. Unter „Wartet auf dich“
+eine Zeile je Rest: „#<n> gemergt, Branch <branch> steht noch“, dazu „<TICKET> nicht `Done`“ bzw.
+„Spec <Spec> hat nur noch `Done`-Untertickets“, wo das zutrifft. Löschen, `Done` setzen oder die
+Spec schließen erst auf das Wort des Menschen, denn diese PRs hat kein Alarm erfasst.
+
 Der lokale Branch gehört dem Worktree der Untersession und verschwindet erst mit ihm, beim
 **Einrücken**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
 bis zum Einrücken“.
