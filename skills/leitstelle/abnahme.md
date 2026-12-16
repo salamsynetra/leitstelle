@@ -133,6 +133,14 @@ zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede
 - **So probierst du es aus** nimmt die Kriterien des Einsatzauftrags, die sich vor dem Merge
   ausprobieren lassen; der Deploy-Stand entfällt (vor dem Merge gibt es keinen Merge-Commit). Der
   Zugang, in dieser Folge:
+  0. Stehen zwei oder mehr PRs auf der Seite und braucht mindestens ein Kriterium die laufende
+     App: der **Sammelstand** (`umsetzen`, **Vorschau**, `sammelstand`) mit allen PRs der Seite,
+     statt je PR eine Vorschau. Er zeigt, was nach allen Merges zusammen gilt. Per `SendMessage`
+     an den Trupp des ersten PRs „Rufe `umsetzen sammelstand <Einsatz-TICKET> <PR>…` auf.“ (läuft
+     keine Session: Trupp nach `auftrag.md` mit diesen Worten). Bis er läuft, wartet die Seite wie
+     bei der Vorschau. „Sammelstand nicht baubar …“ am Einsatz-Ticket: Die Seite kommt mit diesen
+     Zeilen als Ausnahmen und je betroffenem PR dem Vorschlag `nacharbeit <TICKET>: …`; danach
+     geht es weiter mit Punkt 1.
   1. Das Preview-Deployment des PRs, falls das Repo eines hat, ohne Weiterleitung: `environment_url`
      des jüngsten Status aus `gh api "repos/{owner}/{repo}/deployments?sha=<Kopf>" --jq
      '.[0].statuses_url'`, sonst ein Link aus `gh pr checks <n> --json name,link`, dessen Name
@@ -182,4 +190,6 @@ Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @
   kurz wieder.
 
 Fertig, wenn jeder PR der Seite eine aktuelle Übergabe trägt. Wer merged, regelt `SKILL.md`,
-**Merge**.
+**Merge**. Merged ein anderer: Unter „Wartet auf dich“ steht dann ein Entwurf der Nachricht an ihn,
+kurz und im Ton des Menschen, mit den übergebenen PRs in der Folge ihrer Blocker und dem Satz, dass
+sie zusammen ausprobiert wurden, wo ein Sammelstand lief. Die Leitstelle schickt sie nicht.

@@ -1,7 +1,7 @@
 ---
 name: umsetzen
 description: "Trupp: ein Ticket von der Reservierung bis zum offenen, grünen PR umsetzen. Nur aufrufen, wenn ein Auftrag oder der Mensch `umsetzen` ausdrücklich nennt."
-argument-hint: "<TICKET>, oder: nachziehen | nacharbeit <TICKET> | nachweis <TICKET> | vorschau <TICKET> | vorschau aus <TICKET>"
+argument-hint: "<TICKET>, oder: nachziehen | nacharbeit <TICKET> | nachweis <TICKET> | vorschau <TICKET> | vorschau aus <TICKET> | sammelstand <TICKET> <PR>…"
 ---
 
 # Umsetzen
@@ -198,6 +198,25 @@ Fertig, wenn der Kommentar steht. **Meldung** `FEUER AUS` „Vorschau läuft auf
 Hintergrundaufgabe des Servers beenden (`TaskStop`, sonst den Prozess aus Schritt 5), dann Kommentar
 am Ticket „Vorschau beendet (<Zeitpunkt>): Port <Port>“. Fertig, wenn die Prüfung aus Schritt 3 den
 Port wieder frei zeigt. **Meldung** `FEUER AUS` „Vorschau beendet“.
+
+**`sammelstand <TICKET> <PR>…`:** eine Vorschau für mehrere offene PRs zusammen, so wie der
+Default-Branch nach ihren Merges aussähe. <TICKET> ist das Einsatz-Ticket; Kommentare dorthin.
+
+1. Läuft schon eine Vorschau dieses Tickets: erst `vorschau aus`.
+2. Im Repo `bash ~/.claude/leitstelle/skills/leitstelle/sammelstand.sh <Pfad> <Default-Branch>
+   <PR>…`, mit <Pfad> neben dem eigenen Worktree (`<Worktree>-sammelstand`), PRs in der Folge
+   ihrer Blocker. Exit 1: Kommentar „Sammelstand nicht baubar (<Zeitpunkt>): <Zeilen konflikt und
+   doppelt>“, **Meldung** `FEUER AUS` „Sammelstand nicht baubar“ mit diesen Zeilen, Ende; die
+   Lösung gehört in den betroffenen PR (Nacharbeit), nie in den Sammelstand.
+3. Abhängigkeiten im Sammelstand nach **Worktree** (`gemeinsam.md`) Schritt 2, Migrationen und
+   Seed nur gegen die lokale Datenbank der Vorschau, wie die Repo-Regeln sie für die Entwicklung
+   nennen.
+4. Schritte 3 bis 6 von `vorschau` im Sammelstand, für jede App im **Ausschnitt** eines der PRs;
+   der Kommentar heißt „Vorschau läuft (<Zeitpunkt>): Sammelstand, Port <Port>, Köpfe #<n> @<sha>,
+   …“ mit den Zeilen „kopf“ des Skripts.
+
+Der Sammelstand wird nie committet oder gepusht; `vorschau aus` beendet ihn wie eine Vorschau und
+entfernt danach seinen Worktree (`git worktree remove --force <Pfad>`).
 
 ## Nachweis
 
