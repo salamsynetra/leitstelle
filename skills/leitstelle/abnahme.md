@@ -76,6 +76,9 @@ ihren PRs darin):
    schon angemeldet ist, braucht keine). Steht am Ticket „Nachweis erbracht …“, gilt, was er
    prüfte, mit seinem Beleg als gesehen; nur das Übrige selbst öffnen.
    Was eine Sichtprüfung (Material) zeigt, steht mit ihrem Screenshot und Link als gesehen da.
+   Darunter je PR die **Ränder** der Sichtprüfung (`umsetzen`, **Sichtprüfung vor dem PR**) mit
+   ihren Screenshots, damit der Mensch sie in den Bildern prüft. Fehlt einer der fünf Punkte ohne
+   „entfällt: <Grund>“, ist das eine Zeile unter 1.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht
@@ -138,7 +141,8 @@ zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede
 - **So probierst du es aus** nimmt die Kriterien des Einsatzauftrags, die sich vor dem Merge
   ausprobieren lassen; der Deploy-Stand entfällt (vor dem Merge gibt es keinen Merge-Commit).
   Kriterien, die eine Sichtprüfung (Material) zeigt, stehen mit Screenshot und Video-Link da und
-  brauchen keinen Zugang; eine Vorschau für sie nur, wenn der Mensch sie verlangt. Für die übrigen
+  brauchen keinen Zugang; eine Vorschau für sie nur, wenn der Mensch sie verlangt. Die Ränder der
+  Sichtprüfung stehen wie in der Abnahme darunter. Für die übrigen
   der Zugang, in dieser Folge:
   0. Stehen zwei oder mehr PRs auf der Seite und braucht mindestens ein Kriterium die laufende
      App: der **Sammelstand** (`umsetzen`, **Vorschau**, `sammelstand`) mit allen PRs der Seite,

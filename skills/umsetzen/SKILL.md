@@ -133,11 +133,32 @@ Mensch schaut danach Bilder und Video an, statt selbst eine Vorschau durchzuklic
 fällt ihm ohne Bild nicht auf. Ohne Oberfläche im Ausschnitt entfällt der Schritt ohne Eintrag.
 
 **Fertig**, wenn am Ticket ein Kommentar steht, dessen erste Zeile das Skript geschrieben hat
-(unten), darunter je Abnahmekriterium, das man in der App sehen kann, ein Screenshot vom Ergebnis
-und das Video des ganzen Durchgangs, in dem jedes Kriterium mit einer Kapitelmarke beginnt (etwa
+(unten), darunter je Abnahmekriterium, das man in der App sehen kann, ein Screenshot vom Ergebnis,
+der Abschnitt „Ränder“ (unten) und das Video des ganzen Durchgangs, in dem jedes Kriterium mit einer Kapitelmarke beginnt (etwa
 ein eingeblendeter Titel). Bei Linear lädt `prepare_file_upload` die Dateien für den Kommentar hoch.
 Lässt sich die App nicht starten (fehlende Geheimnisse, Migration, kein Playwright im Repo):
 keine Runde, sondern ein Eintrag unter „Nicht geprüft“ mit Grund.
+
+**Ränder:** Die Kriterien zeigen meist nur den Weg, auf dem alles klappt. Fehler stecken an den
+Rändern, deshalb prüft dieselbe Runde an jeder geänderten Maske zusätzlich diese fünf Punkte. Sie
+stehen im Kommentar unter der Überschrift „Ränder“, je Punkt ein Screenshot oder „entfällt: <Grund>“:
+
+1. **Texte:** jeden sichtbaren Text der Maske gegenlesen, auch Fehlermeldungen, leere Zustände und
+   Mehrzahl („1 Auftrag“, nicht „1 Aufträge“). Keine rohe Antwort eines Servers oder Anbieters.
+2. **Formate:** Datum, Zahlen und Beträge so, wie die Sprache der App es verlangt (deutsch:
+   15.12.2026, 1.234,56 €), auch auf erzeugten Belegen.
+3. **Leere Felder:** jede geänderte Einstellung und jedes geänderte Formular einmal mit leeren
+   optionalen Feldern speichern, so wie ein frischer Mandant sie hat, und neu laden.
+4. **Fehlerweg:** je geänderte Aktion einen Fehler absichtlich auslösen (ungültige Eingabe, fehlende
+   Pflichtangabe, eine Sperre über einen zweiten Weg). Erwartet: eine verständliche Meldung, kein
+   500, nichts halb gespeichert.
+5. **Gegenstück:** Setzt die Änderung einen Zustand, die Stellen öffnen, die den alten Zustand
+   zeigen (Listen, Zähler, Hinweise). Ein eingeplanter Auftrag verschwindet zum Beispiel aus
+   „wartet auf Disposition“.
+
+Ein Befund an einem Rand ist rot wie ein Kriterium, wenn er in der geänderten Maske liegt. Liegt er
+außerhalb des Ausschnitts, wird er ein eigenes Ticket nach den Regeln des Repos und steht unter
+„Nicht geprüft“ bzw. „Zur Abnahme“; die Runde bleibt grün.
 
 **Werkzeug:** Playwright aus den Abhängigkeiten des Repos, headless, mit Videoaufnahme; das
 Klick-Skript ist Wegwerf-Code außerhalb des Repos. Fehlt nur der Browser, darf der Trupp ihn mit
